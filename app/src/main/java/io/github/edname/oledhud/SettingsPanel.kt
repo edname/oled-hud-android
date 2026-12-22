@@ -70,7 +70,7 @@ class SettingsPanel(private val a: HudActivity, private val changed: () -> Unit)
 
         val night = a.night
         title(s(if (m == Mode.GLASS) R.string.look_glass else R.string.look_screen))
-        slider(s(if (night) R.string.brightness_night else R.string.brightness_day), 1, 100, p.brightness(m, night)) { p.setBrightness(m, night, it) }
+        slider(s(if (night) R.string.brightness_night else R.string.brightness_day), Brightness.least(m == Mode.GLASS), 100, p.brightness(m, night)) { p.setBrightness(m, night, it) }
         slider(s(R.string.size), 40, 100, p.size(m)) { p.setSize(m, it) }
         slider(s(R.string.pos_x), -100, 100, p.posX(m)) { p.setPosX(m, it) }
         slider(s(R.string.pos_y), -100, 100, p.posY(m)) { p.setPosY(m, it) }

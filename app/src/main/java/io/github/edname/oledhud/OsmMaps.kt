@@ -59,6 +59,7 @@ class OsmMaps(private val c: Context) {
             status = c.getString(R.string.map_no_permission)
             return
         }
+        if (worker.isShutdown) return // the last GPS message can arrive after the screen was closed
         if (!busy.compareAndSet(false, true)) return
         worker.execute {
             var found: Limit? = null

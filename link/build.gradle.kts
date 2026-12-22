@@ -9,8 +9,8 @@ android {
         minSdk = 29
         targetSdk = 36
         // Released together with OLED HUD, always with the same version.
-        versionCode = 8
-        versionName = "0.8"
+        versionCode = 9
+        versionName = "0.9"
     }
 
     buildTypes {

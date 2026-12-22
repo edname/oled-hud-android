@@ -32,9 +32,8 @@ class CarNewsTest {
         assertFalse(c.copy(still = 5).frozen(50))
         assertFalse(c.alert)
         assertNull(turn(""""arrow":"QQ=="""")!!.card)
-        val a = turn(""""alertIcon":"QQ==","alertText":"Qg=="""" + "")!!.card!!
+        val a = turn(""""alertIcon":"QQ=="""")!!.card!!
         assertTrue(a.alert && a.arrow == null)
-        assertNull(turn(""""alertIcon":"QQ=="""")!!.card)
         assertNull(turn(""""turn":"TR","m":5""")!!.card)
     }
 

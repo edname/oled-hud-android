@@ -98,6 +98,8 @@ aprašytos [čia (angliškai)](docs/how-it-works.md#turns-from-the-main-phone).
 1. Pagrindiniame telefone įjunk Hotspot, seną telefoną prijunk prie jo.
 2. Sename telefone palaikyk pirštą ant HUD → **Rodyti Waze posūkius**.
 3. Pagrindiniame telefone įdiek ir atidaryk OLED HUD Link. Turi būti **HUD: rastas**. Išbandyk **Siųsti bandomąjį posūkį į HUD**.
+   Pranešimas **Posūkiai perduodami į HUD** lieka matomas: be jo Android, užgesus ekranui, nutraukia ryšį. **Stabdyti**
+   jame tai išjungia, kol vėl atidarysi programą.
 4. Ten pat **Leisti skaityti pranešimus** → įjunk OLED HUD Link. Android šį leidimą duoda visoms programoms iš karto, bet
    programa palieka tik Waze, o kitų pranešimų neskaito.
 

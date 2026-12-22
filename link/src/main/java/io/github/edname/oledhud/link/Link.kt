@@ -1,5 +1,6 @@
 package io.github.edname.oledhud.link
 
+import android.os.PowerManager
 import android.os.SystemClock
 import java.net.DatagramPacket
 import java.net.DatagramSocket
@@ -29,6 +30,9 @@ object Link {
         private set
     @Volatile private var lastRaw: String? = null
     @Volatile private var carAt = -60_000L
+
+    /** Set by [LinkService]: keeps the phone awake while the car keeps sending. */
+    @Volatile var awake: PowerManager.WakeLock? = null
 
     /** Turns come from a program in the car (see [relay]). They win over the notification. */
     fun fromCar() = SystemClock.elapsedRealtime() - carAt < CAR_MS
@@ -71,7 +75,9 @@ object Link {
     private fun relay(text: String) {
         val m = try { JSONObject(text) } catch (_: Exception) { return }
         if (m.optInt("v") != 1 || !m.has("on")) return
-        carAt = if (m.optBoolean("on")) SystemClock.elapsedRealtime() else -60_000L
+        val on = m.optBoolean("on")
+        carAt = if (on) SystemClock.elapsedRealtime() else -60_000L
+        if (on) awake?.acquire(CAR_MS)
         huds()
         send(text, clients.keys)
     }

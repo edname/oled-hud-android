@@ -14,6 +14,8 @@ class LogicTest {
             // Every step changes something
             assertTrue(Brightness.screen(l) + Brightness.color(l) > Brightness.screen(l - 1) + Brightness.color(l - 1))
         }
+        assertTrue("the lowest level is visible", Brightness.color(Brightness.least(false)) > 0.6f)
+        assertTrue("more light for glass", Brightness.screen(Brightness.least(true)) > Brightness.screen(1))
         assertEquals(0xFF80402B.toInt(), Brightness.dim(0xFFFF8055.toInt(), 0.5f))
     }
 

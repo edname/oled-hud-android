@@ -16,6 +16,9 @@ object Brightness {
     private const val MIN_SCREEN = 0.01f
     private const val MIN_COLOR = 0.12f
 
+    /** The lowest level offered. At 1 % the HUD looked switched off in the car; a reflection in glass needs more light. */
+    fun least(glass: Boolean) = if (glass) 30 else 12
+
     /** WindowManager.LayoutParams.screenBrightness. A square curve looks more even to the eye. */
     fun screen(level: Int): Float {
         val l = level.coerceIn(1, 100)

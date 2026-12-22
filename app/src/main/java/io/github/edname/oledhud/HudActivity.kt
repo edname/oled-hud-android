@@ -198,7 +198,7 @@ class HudActivity : Activity(), SensorEventListener, LocationListener {
                 val from = e1 ?: return false
                 val d = if (hud.turned) e2.y - from.y else from.y - e2.y
                 if (abs(d) < abs(from.x - e2.x)) return false
-                val v = (startLevel + 100 * d / hud.height).roundToInt().coerceIn(1, 100)
+                val v = (startLevel + 100 * d / hud.height).roundToInt().coerceIn(Brightness.least(mode == Mode.GLASS), 100)
                 prefs.setBrightness(mode, night, v)
                 hud.toast = getString(R.string.toast_brightness, v)
                 toastUntil = now() + 1_500

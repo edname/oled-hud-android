@@ -57,8 +57,8 @@ class Prefs(c: Context) {
         !night -> 100
         m == Mode.GLASS -> 45
         else -> 25
-    })
-    fun setBrightness(m: Mode, night: Boolean, v: Int) = set("br_${m}_$night", v.coerceIn(1, 100))
+    }).coerceIn(Brightness.least(m == Mode.GLASS), 100)
+    fun setBrightness(m: Mode, night: Boolean, v: Int) = set("br_${m}_$night", v.coerceIn(Brightness.least(m == Mode.GLASS), 100))
 
     fun size(m: Mode) = p.getInt("size_$m", 100)
     fun setSize(m: Mode, v: Int) = set("size_$m", v)

@@ -9,8 +9,8 @@ android {
         minSdk = 26
         // Kept at 28 so that Android 8-10 phones let the app read the map files downloaded by OsmAnd.
         targetSdk = 28
-        versionCode = 8
-        versionName = "0.8"
+        versionCode = 9
+        versionName = "0.9"
     }
 
     buildTypes {

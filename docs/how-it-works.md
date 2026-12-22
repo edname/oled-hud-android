@@ -48,12 +48,16 @@ the HUD can hide a frozen picture while driving:
 {"v":1,"src":"waze","on":true,"still":0,"arrow":"UklGR…","dist":"UklGR…","street":"UklGR…"}
 ```
 
-`alertIcon` and `alertText` together show a warning, such as a camera or police, with or without a turn. The icon keeps
-its colours.
+`alertIcon` shows a warning, such as a camera or police, with or without a turn. The icon keeps its colours and has no
+text: Waze says aloud what it means.
 
 During wireless Android Auto the main phone is in the Wi-Fi of the car and the HUD is in the hotspot of the main phone,
 so the car cannot reach the HUD. A program in the car sends either kind of message to port 47801 of the main phone, and
 OLED HUD Link passes it on unchanged. It has to be at most 20 000 bytes.
+
+Newer Android versions close the network for apps in the background. Without a foreground service the messages of a real
+drive came through for about 5 s and were then lost for 20-50 s, and nothing at all came through a minute or two after the
+screen went off. So OLED HUD Link runs as a foreground service (`connectedDevice`) with a visible notification.
 
 To see what Waze really writes, say `azhud raw` instead: the answer then also holds the raw notification. If you send it
 with a bug report, remove the street names first.

@@ -109,6 +109,8 @@ on to the HUD. The messages are described in [How it works](docs/how-it-works.md
 1. Main phone: turn on the hotspot. Old phone: connect to it.
 2. Old phone: press and hold the HUD → **Show Waze turns**.
 3. Main phone: install and open OLED HUD Link. It should say **HUD: found**. Try **Send a test turn to the HUD**.
+   A notification **Passing turns to the HUD** stays visible: without it Android cuts off the connection when the screen
+   goes off. **Stop** in it ends this until you open the app again.
 4. Main phone: **Allow reading notifications** → turn on OLED HUD Link. Android gives this access for all apps at once;
    the app keeps only Waze and drops the rest unread ([the code](link/src/main/java/io/github/edname/oledhud/link/WazeListener.kt)).
 

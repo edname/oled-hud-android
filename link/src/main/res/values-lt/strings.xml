@@ -6,6 +6,10 @@
     <string name="test">Bandymas</string>
     <string name="hud_none">HUD: dar nerastas. HUD telefonas turi būti šio telefono Hotspot tinkle, jame įjungta „Rodyti Waze posūkius“.</string>
     <string name="hud_found">HUD: rastas, %1$s</string>
+    <string name="background_on">Fone: veikia, ir užgesus ekranui</string>
+    <string name="background_off">Fone: sustabdyta, užgesus ekranui posūkiai gali dingti. Atidaryk programą iš naujo.</string>
+    <string name="service">Posūkiai perduodami į HUD</string>
+    <string name="stop">Stabdyti</string>
     <string name="access_no">Pranešimai: dar neleista, spausk 1 mygtuką</string>
     <string name="access_yes">Pranešimai: leista, skaitomas tik Waze</string>
     <string name="access_wait">Pranešimai: leista, jungiamasi</string>
