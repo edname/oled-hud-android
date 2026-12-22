@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="close">Uždaryti</string>
+    <string name="mode_auto">Pats</string>
+    <string name="mode_screen">Ekranas</string>
+    <string name="mode_glass">Stiklas</string>
+    <string name="size">Dydis</string>
+    <string name="pos_x">Kairėn / dešinėn</string>
+    <string name="pos_y">Aukštyn / žemyn</string>
+    <string name="glass_turned">Telefonas paguldytas kita puse</string>
+    <string name="auto_night">Atskiras ryškumas nakčiai</string>
+    <string name="auto_sleep">Užgesti išjungus degimą</string>
+    <string name="speed_limit">Leistinas greitis</string>
+    <string name="show_limit">Rodyti leistiną greitį</string>
+    <string name="allow_maps">Leisti skaityti OsmAnd žemėlapį</string>
+    <string name="limit_note">Pilkas skaičius – ženklo žemėlapyje nėra, tik spėjama. Duomenys © OpenStreetMap, žemėlapį atnaujina OsmAnd.</string>
+    <string name="waze">Waze posūkiai (bandoma)</string>
+    <string name="show_waze">Rodyti Waze posūkius</string>
+    <string name="waze_on">Posūkiai gaunami</string>
+    <string name="waze_off">Kol kas negaunama. Prijunk šį telefoną prie pagrindinio telefono Hotspot, o ten atidaryk „OLED HUD Link“.</string>
+    <string name="warn_waze">Waze atstumas nesikeičia – posūkiai nerodomi</string>
+    <string name="warn_test">BANDYMAS – posūkiai netikri</string>
+    <string name="route">Maršrutas iš OsmAnd</string>
+    <string name="show_route">Rodyti posūkius</string>
+    <string name="allow_route">Leisti matyti maršrutą</string>
+    <string name="osmand_missing">OsmAnd neįdiegtas</string>
+    <string name="osmand_denied">OsmAnd lange įjunk „Mano vieta“ ir paspausk „Leisti“</string>
+    <string name="osmand_no_route">Maršruto nėra. Įvesk tikslą OsmAnd programoje ir grįžk į HUD.</string>
+    <string name="osmand_route">Maršrutas rodomas</string>
+    <string name="osmand_connecting">Jungiamasi prie OsmAnd</string>
+    <string name="open_osmand">Atidaryti OsmAnd</string>
+    <string name="permissions">Telefono leidimai</string>
+    <string name="allow_gps">Leisti GPS (greičiui)</string>
+    <string name="allow_background">Leisti veikti fone</string>
+    <string name="allow_overlay">Leisti pačiam atsidaryti</string>
+    <string name="phone_settings">Telefono nustatymai</string>
+    <string name="color">Spalva</string>
+    <string name="mode">Režimas</string>
+    <string name="look_glass">Stiklo režimo vaizdas</string>
+    <string name="look_screen">Ekrano režimo vaizdas</string>
+    <string name="brightness_day">Ryškumas (diena)</string>
+    <string name="brightness_night">Ryškumas (naktis)</string>
+    <string name="toast_brightness">Ryškumas %1$d %%</string>
+    <string name="warn_hot">Telefonas kaista: %1$d °C</string>
+    <string name="warn_lagging">OsmAnd nebeseka vietos – posūkiai nerodomi</string>
+    <string name="osmand_plugin_path">OsmAnd: Meniu → Įskiepiai → OLED HUD → įjungti</string>
+    <string name="hint_no_permission">Nėra vietos leidimo</string>
+    <string name="hint_location_off">Telefone išjungta vieta</string>
+    <string name="hint_searching">Ieškoma GPS</string>
+    <string name="notice_osmand">Maršrutui reikia OsmAnd leidimo – palaikyk pirštą</string>
+    <string name="to_destination">iki tikslo</string>
+    <string name="waiting_channel">Laukia maitinimo</string>
+    <string name="waiting">OLED HUD laukia maitinimo</string>
+    <string name="map_not_checked">Žemėlapis dar neperžiūrėtas</string>
+    <string name="map_no_permission">Leistinam greičiui reikia leidimo skaityti failus</string>
+    <string name="map_unreadable">Žemėlapio nepavyko perskaityti</string>
+    <string name="map_missing">OsmAnd žemėlapio nerasta</string>
+    <string name="map_list">Žemėlapiai (%1$d): %2$s</string>
+    <plurals name="hint_searching">
+        <item quantity="one">Ieškoma GPS: %d palydovas</item>
+        <item quantity="few">Ieškoma GPS: %d palydovai</item>
+        <item quantity="many">Ieškoma GPS: %d palydovo</item>
+        <item quantity="other">Ieškoma GPS: %d palydovų</item>
+    </plurals>
+    <string-array name="colors">
+        <item>Balta</item>
+        <item>Žalia</item>
+        <item>Žydra</item>
+        <item>Geltona</item>
+        <item>Raudona</item>
+    </string-array>
+</resources>

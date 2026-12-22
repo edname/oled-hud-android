@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OLED HUD</string>
+    <string name="close">Close</string>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_screen">Screen</string>
+    <string name="mode_glass">Windshield</string>
+    <string name="size">Size</string>
+    <string name="pos_x">Left / right</string>
+    <string name="pos_y">Up / down</string>
+    <string name="glass_turned">Phone lies the other way round</string>
+    <string name="auto_night">Separate brightness at night</string>
+    <string name="auto_sleep">Go dark when ignition is off</string>
+    <string name="speed_limit">Speed limit</string>
+    <string name="show_limit">Show speed limit</string>
+    <string name="allow_maps">Allow reading the OsmAnd map</string>
+    <string name="limit_note">Grey number: not in the map, only a guess. Data © OpenStreetMap, the map is updated by OsmAnd.</string>
+    <string name="waze">Turns from Waze (experimental)</string>
+    <string name="show_waze">Show Waze turns</string>
+    <string name="waze_on">Receiving turns</string>
+    <string name="waze_off">Nothing received yet. Connect this phone to the hotspot of your main phone and open OLED HUD Link there.</string>
+    <string name="warn_waze">Waze distance does not change – turns hidden</string>
+    <string name="warn_test">TEST – these turns are not real</string>
+    <string name="route">Route from OsmAnd</string>
+    <string name="show_route">Show turns</string>
+    <string name="allow_route">Allow seeing the route</string>
+    <string name="osmand_missing">OsmAnd is not installed</string>
+    <string name="osmand_denied">In the OsmAnd window turn on “My location” and tap “Allow”</string>
+    <string name="osmand_no_route">No route. Set a destination in OsmAnd, then come back to the HUD.</string>
+    <string name="osmand_route">Route is shown</string>
+    <string name="osmand_connecting">Connecting to OsmAnd</string>
+    <string name="open_osmand">Open OsmAnd</string>
+    <string name="permissions">Phone permissions</string>
+    <string name="allow_gps">Allow GPS (for speed)</string>
+    <string name="allow_background">Allow running in the background</string>
+    <string name="allow_overlay">Allow opening by itself</string>
+    <string name="phone_settings">Phone settings</string>
+    <string name="color">Colour</string>
+    <string name="mode">Mode</string>
+    <string name="look_glass">Windshield mode picture</string>
+    <string name="look_screen">Screen mode picture</string>
+    <string name="brightness_day">Brightness (day)</string>
+    <string name="brightness_night">Brightness (night)</string>
+    <string name="toast_brightness">Brightness %1$d %%</string>
+    <string name="warn_hot">Phone is getting hot: %1$d °C</string>
+    <string name="warn_lagging">OsmAnd lost the position – turns hidden</string>
+    <string name="osmand_plugin_path">OsmAnd: Menu → Plugins → OLED HUD → enable</string>
+    <string name="hint_no_permission">No location permission</string>
+    <string name="hint_location_off">Location is turned off</string>
+    <string name="hint_searching">Searching for GPS</string>
+    <string name="notice_osmand">Turns need permission in OsmAnd – press and hold</string>
+    <string name="to_destination">to destination</string>
+    <string name="waiting_channel">Waiting for power</string>
+    <string name="waiting">OLED HUD is waiting for power</string>
+    <string name="map_not_checked">Map not checked yet</string>
+    <string name="map_no_permission">Speed limits need permission to read files</string>
+    <string name="map_unreadable">The map could not be read</string>
+    <string name="map_missing">No OsmAnd map found</string>
+    <string name="map_list">Maps (%1$d): %2$s</string>
+    <plurals name="hint_searching">
+        <item quantity="one">Searching for GPS: %d satellite</item>
+        <item quantity="other">Searching for GPS: %d satellites</item>
+    </plurals>
+    <string-array name="colors">
+        <item>White</item>
+        <item>Green</item>
+        <item>Light blue</item>
+        <item>Yellow</item>
+        <item>Red</item>
+    </string-array>
+</resources>

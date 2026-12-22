@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="allow">1. Leisti skaityti pranešimus</string>
+    <string name="app_info">Neleidžia? Programos informacija</string>
+    <string name="send_test">2. Siųsti bandomąjį posūkį į HUD</string>
+    <string name="test">Bandymas</string>
+    <string name="hud_none">HUD: dar nerastas. HUD telefonas turi būti šio telefono Hotspot tinkle, jame įjungta „Rodyti Waze posūkius“.</string>
+    <string name="hud_found">HUD: rastas, %1$s</string>
+    <string name="access_no">Pranešimai: dar neleista, spausk 1 mygtuką</string>
+    <string name="access_yes">Pranešimai: leista, skaitomas tik Waze</string>
+    <string name="access_wait">Pranešimai: leista, jungiamasi</string>
+    <string name="turn">Posūkis: %1$s už %2$d m %3$s</string>
+    <string name="turn_none">Posūkis: neatpažintas</string>
+    <string name="error">Klaida: %1$s</string>
+    <string name="last">Paskutinis Waze pranešimas:\n%1$s</string>
+    <string name="last_none">dar nebuvo</string>
+</resources>

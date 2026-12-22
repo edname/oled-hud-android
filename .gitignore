@@ -1,0 +1,16 @@
+.gradle/
+build/
+.kotlin/
+.idea/
+*.iml
+/local.properties
+/dist/
+.DS_Store
+
+# Never publish keys, APKs or maps
+*.jks
+*.keystore
+*.p12
+*.pem
+*.apk
+*.obf
