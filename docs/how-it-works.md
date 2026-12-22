@@ -8,6 +8,7 @@
 | `OsmAndLink.kt`, `Route.kt` | Next turn from OsmAnd |
 | `Obf.kt`, `OsmMaps.kt`, `Limits.kt` | Speed limit from the OsmAnd map |
 | `CarLink.kt` | Turns from the main phone |
+| `Pictures.kt` | Draws turns that come as pictures |
 | `PowerService.kt` | Opens the HUD when power appears |
 
 The `link` module is the app for the main phone: `WazeListener.kt` reads the Waze notification, `WazeText.kt` finds the turn
@@ -38,6 +39,21 @@ hotspot, it is that gateway. OLED HUD Link answers to the sender, once a second 
 
 `turn` uses the OsmAnd codes from `Route.kt`; `"on":false` ends the navigation; any other `src` makes the HUD show TEST.
 Without a message for 5 s the HUD goes back to OsmAnd. The same check of unchanged distances applies here.
+
+The turn can also be a picture, for example cut out of the car screen. `arrow`, `dist` and the optional `street` are base64
+images (WebP or PNG, at most 512×512, white on black); `still` is the number of seconds the map has not moved, so that
+the HUD can hide a frozen picture while driving:
+
+```json
+{"v":1,"src":"waze","on":true,"still":0,"arrow":"UklGR…","dist":"UklGR…","street":"UklGR…"}
+```
+
+`alertIcon` and `alertText` together show a warning, such as a camera or police, with or without a turn. The icon keeps
+its colours.
+
+During wireless Android Auto the main phone is in the Wi-Fi of the car and the HUD is in the hotspot of the main phone,
+so the car cannot reach the HUD. A program in the car sends either kind of message to port 47801 of the main phone, and
+OLED HUD Link passes it on unchanged. It has to be at most 20 000 bytes.
 
 To see what Waze really writes, say `azhud raw` instead: the answer then also holds the raw notification. If you send it
 with a bug report, remove the street names first.

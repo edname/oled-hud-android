@@ -10,6 +10,7 @@
     <string name="access_yes">Pranešimai: leista, skaitomas tik Waze</string>
     <string name="access_wait">Pranešimai: leista, jungiamasi</string>
     <string name="turn">Posūkis: %1$s už %2$d m %3$s</string>
+    <string name="from_car">Posūkiai: gaunami iš automobilio ir perduodami į HUD</string>
     <string name="turn_none">Posūkis: neatpažintas</string>
     <string name="error">Klaida: %1$s</string>
     <string name="last">Paskutinis Waze pranešimas:\n%1$s</string>

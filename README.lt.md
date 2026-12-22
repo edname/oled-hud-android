@@ -31,7 +31,7 @@ Abu APK yra [leidimų puslapyje](https://github.com/edname/oled-hud-android/rele
 | Failas | Kur diegti |
 |---|---|
 | `oled-hud-<versija>.apk` | Senas telefonas: tai pats HUD |
-| `oled-hud-link-<versija>.apk` | Pagrindinis telefonas, tik jei nori išbandyti Waze posūkius (bandoma) |
+| `oled-hud-link-<versija>.apk` | Pagrindinis telefonas, tik bandymams su Waze posūkiais |
 
 Kad gautum atnaujinimus, [Obtainium](https://obtainium.imranr.dev) programoje pridėk
 `https://github.com/edname/oled-hud-android`. APK yra du, todėl APK filtre sename telefone įrašyk `oled-hud-\d`, o
@@ -88,8 +88,12 @@ bet greitis ir posūkiai turėtų veikti.
 Waze veikia pagrindiniame telefone, taip pat ir per Android Auto. Ten įdiegta **OLED HUD Link** perskaito Waze pranešimą
 ir kitą posūkį nusiunčia į HUD per pagrindinio telefono Hotspot.
 
-> **Dar nepatvirtinta.** Ryšys veikia su bandomaisiais pranešimais, bet ką tikras Waze rašo veikiant Android Auto, dar
-> nežinome. Jei posūkio atpažinti nepavyksta, HUD rodo tik greitį ir ribojimą.
+> **Vien su Android Auto neveikia.** Išbandėme tikrame automobilyje: telefonų ryšys geras, bet kol Waze rodomas per
+> Android Auto, jo pranešime tik „Running. Tap to open.“ Vos atjungus Android Auto, Waze parodė pranešimą su
+> atstumu ir rodyklės paveikslėliu, bet jo programa dar nesupranta.
+
+Jei multimedijoje gali paleisti savo programą, ji gali siųsti posūkius į OLED HUD Link, o ši perduos juos į HUD. Žinutės
+aprašytos [čia (angliškai)](docs/how-it-works.md#turns-from-the-main-phone).
 
 1. Pagrindiniame telefone įjunk Hotspot, seną telefoną prijunk prie jo.
 2. Sename telefone palaikyk pirštą ant HUD → **Rodyti Waze posūkius**.

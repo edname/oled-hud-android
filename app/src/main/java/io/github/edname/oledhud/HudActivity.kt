@@ -259,7 +259,8 @@ class HudActivity : Activity(), SensorEventListener, LocationListener {
             val lost = follow.lost(r, speed)
             // While Waze navigates, OsmAnd turns stay hidden: two different routes would confuse.
             val n = car.news(t)
-            val carLost = followCar.lost(n?.route, speed, coarse = true)
+            val carLost = followCar.lost(n?.route, speed, coarse = true) || n?.card?.frozen(speed) == true
+            card = n?.card.takeUnless { carLost }
             route = if (n != null) n.route.takeUnless { carLost } else r.takeUnless { lost }
             warning = hot ?: when {
                 n != null && carLost -> getString(R.string.warn_waze)

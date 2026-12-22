@@ -24,6 +24,20 @@ class CarNewsTest {
         assertFalse(CarNews.parse("""{"v":1,"src":"waze","on":false,"turn":"TR","m":5}""")!!.on)
     }
 
+    @Test fun pictures() {
+        val c = turn(""""still":7,"arrow":"QQ==","dist":"Qg==","street":"Qw=="""" + "")!!.card!!
+        assertEquals(CarNews.Card("QQ==", "Qg==", "Qw==", 7), c)
+        assertTrue(c.frozen(50))
+        assertFalse(c.frozen(0))
+        assertFalse(c.copy(still = 5).frozen(50))
+        assertFalse(c.alert)
+        assertNull(turn(""""arrow":"QQ=="""")!!.card)
+        val a = turn(""""alertIcon":"QQ==","alertText":"Qg=="""" + "")!!.card!!
+        assertTrue(a.alert && a.arrow == null)
+        assertNull(turn(""""alertIcon":"QQ=="""")!!.card)
+        assertNull(turn(""""turn":"TR","m":5""")!!.card)
+    }
+
     @Test fun foreignMessagesAreIgnored() {
         for (s in listOf("", "hello", "[]", "{}", """{"v":2,"on":true}""", """{"v":1,"src":"waze","raw":"x"}""", "{\"v\":1")) assertNull(s, CarNews.parse(s))
         assertTrue(CarNews.parse("""{"v":1,"src":"demo","on":true,"turn":"TL","m":5}""")!!.test)

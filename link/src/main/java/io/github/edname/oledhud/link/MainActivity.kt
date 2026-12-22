@@ -70,7 +70,7 @@ class MainActivity : Activity() {
         status.text = listOfNotNull(
             if (huds.isEmpty()) getString(R.string.hud_none) else getString(R.string.hud_found, huds.joinToString()),
             getString(if (!WazeListener.allowed(this)) R.string.access_no else if (WazeListener.connected) R.string.access_yes else R.string.access_wait),
-            nav?.let { getString(R.string.turn, it.turn, it.metres, it.road) } ?: getString(R.string.turn_none),
+            if (Link.fromCar()) getString(R.string.from_car) else nav?.let { getString(R.string.turn, it.turn, it.metres, it.road) } ?: getString(R.string.turn_none),
             Link.error?.let { getString(R.string.error, it) },
             "\n" + getString(R.string.last, WazeListener.seen ?: getString(R.string.last_none)),
         ).joinToString("\n")

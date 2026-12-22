@@ -31,7 +31,7 @@ Both APKs are on the [releases page](https://github.com/edname/oled-hud-android/
 | File | Where to install |
 |---|---|
 | `oled-hud-<version>.apk` | The old phone: this is the HUD |
-| `oled-hud-link-<version>.apk` | Your main phone, only if you want to try turns from Waze (experimental) |
+| `oled-hud-link-<version>.apk` | Your main phone, only for experiments with turns from Waze |
 
 To get updates, add `https://github.com/edname/oled-hud-android` to [Obtainium](https://obtainium.imranr.dev). There are
 two APKs, so set the APK filter to `oled-hud-\d` on the old phone and `oled-hud-link` on the main one.
@@ -99,8 +99,12 @@ hard to see, so use screen mode. A normal windshield can show a faint double ima
 Waze runs on your main phone, also through Android Auto. **OLED HUD Link** on that phone reads the Waze notification and
 sends the next turn to the HUD over the hotspot of the main phone.
 
-> **Not proven yet.** The connection works with test notifications. We do not know yet what the real Waze notification
-> says while Android Auto is running. If the turn is not recognised, the HUD shows only the speed and the limit.
+> **Does not work with Android Auto on its own.** We tried it in a real car: the connection between the phones works, but
+> while Android Auto shows Waze, its notification only says "Running. Tap to open." Right after Android
+> Auto disconnected, Waze posted one with the distance and a picture of the arrow, which the app does not understand yet.
+
+If the car head unit itself can run your own program, that program can send the turns to OLED HUD Link, which passes them
+on to the HUD. The messages are described in [How it works](docs/how-it-works.md#turns-from-the-main-phone).
 
 1. Main phone: turn on the hotspot. Old phone: connect to it.
 2. Old phone: press and hold the HUD → **Show Waze turns**.

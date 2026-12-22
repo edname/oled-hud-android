@@ -11,6 +11,7 @@
     <string name="access_yes">Notifications: allowed, only Waze is read</string>
     <string name="access_wait">Notifications: allowed, connecting</string>
     <string name="turn">Turn: %1$s in %2$d m %3$s</string>
+    <string name="from_car">Turns: received from the car and passed on to the HUD</string>
     <string name="turn_none">Turn: none recognised</string>
     <string name="error">Error: %1$s</string>
     <string name="last">Last Waze notification:\n%1$s</string>

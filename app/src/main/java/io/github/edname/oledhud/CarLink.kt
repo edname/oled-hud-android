@@ -14,10 +14,19 @@ import java.net.SocketTimeoutException
 import org.json.JSONObject
 
 /** The turn from the main phone (Waze). [route] null: navigating, but no turn yet. [test]: sent by the test button. */
-data class CarNews(val on: Boolean, val route: Route?, val test: Boolean) {
+data class CarNews(val on: Boolean, val route: Route?, val test: Boolean, val card: Card? = null) {
+    /**
+     * The turn as pictures cut out of the car screen: base64 images, white on black.
+     * [still]: for how many seconds the map has not moved. While driving that means the picture is frozen.
+     */
+    data class Card(val arrow: String?, val dist: String?, val street: String?, val still: Int, val alertIcon: String? = null, val alertText: String? = null) {
+        val alert get() = alertIcon != null && alertText != null
+        fun frozen(speedKmh: Int?) = still >= 6 && (speedKmh ?: 0) >= 20
+    }
+
     companion object {
         const val PORT = 47800
-        const val MAX_BYTES = 1_500
+        const val MAX_BYTES = 20_000
         private const val MAX_M = 1_000_000
 
         /**
@@ -29,6 +38,9 @@ data class CarNews(val on: Boolean, val route: Route?, val test: Boolean) {
             if (j.optInt("v") != 1 || !j.has("on")) return null
             val test = j.optString("src") != "waze"
             if (!j.optBoolean("on", false)) return CarNews(false, null, test)
+            fun picture(k: String) = j.optString(k).ifEmpty { null }
+            val card = Card(picture("arrow"), picture("dist"), picture("street"), j.optInt("still").coerceAtLeast(0), picture("alertIcon"), picture("alertText"))
+            if (card.arrow != null && card.dist != null || card.alert) return CarNews(true, null, test, card)
             val turn = Turn.entries.firstOrNull { it.code == j.optString("turn") }
             val m = j.optInt("m", -1)
             if (turn == null || m !in 0..MAX_M) return CarNews(true, null, test)

@@ -26,6 +26,8 @@ class HudView(c: Context) : View(c) {
     var warning: String? = null
     /** Route guided by OsmAnd; when present, speed is on the left and the turn on the right. */
     var route: Route? = null
+    /** The turn as pictures from the car screen; wins over [route]. */
+    var card: CarNews.Card? = null
     /** Short message while changing brightness. */
     var toast: String? = null
     var notice: String? = null
@@ -45,6 +47,7 @@ class HudView(c: Context) : View(c) {
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG)
     private val bounds = Rect()
     private val arrows = Arrows()
+    private val pictures = Pictures()
 
     override fun onDraw(canvas: Canvas) {
         canvas.drawColor(Color.BLACK)
@@ -63,7 +66,7 @@ class HudView(c: Context) : View(c) {
         val soft = Brightness.dim(colorArgb, k * 0.6f)
 
         val r = route
-        if (r != null) drawRoute(canvas, r, w, h, k, main, soft) else drawSpeed(canvas, w, h, k, main, soft)
+        if (r != null || card != null) drawRoute(canvas, r, w, h, k, main, soft) else drawSpeed(canvas, w, h, k, main, soft)
 
         small.textAlign = Paint.Align.CENTER
         small.textSize = 16 * density
@@ -79,7 +82,7 @@ class HudView(c: Context) : View(c) {
     }
 
     /** Left: speed and limit. Right: turn, distance to it and lanes. */
-    private fun drawRoute(canvas: Canvas, r: Route, w: Float, h: Float, k: Float, main: Int, soft: Int) {
+    private fun drawRoute(canvas: Canvas, r: Route?, w: Float, h: Float, k: Float, main: Int, soft: Int) {
         val scale = sizePct / 100f
         val (ox, oy) = Orbit.offset(minute)
         val bw = w * 0.96f
@@ -116,6 +119,11 @@ class HudView(c: Context) : View(c) {
         val rx = l + bw * 0.52f
         val rw = bw * 0.48f
         val cx = rx + rw / 2
+        card?.let { pictures.draw(canvas, it, cx, t, rw, bh, main, k) }
+        if (card != null || r == null) {
+            canvas.restore()
+            return
+        }
         val step = r.step
         val metres = step?.metres ?: r.leftMetres
         val near = Distance.near(metres, s)
