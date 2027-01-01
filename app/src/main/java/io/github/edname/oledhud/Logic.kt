@@ -19,6 +19,13 @@ object Brightness {
     /** The lowest level offered. At 1 % the HUD looked switched off in the car; a reflection in glass needs more light. */
     fun least(glass: Boolean) = if (glass) 30 else 12
 
+    /**
+     * How long a screen that just turned on keeps the system brightness. With adaptive brightness on, a Samsung Galaxy S8
+     * waits for the light sensor before it removes the black layer of its screen-off animation. If the window sets its own
+     * brightness by then, the sensor sometimes never starts and the screen stays black although the HUD runs.
+     */
+    const val WAKE_MS = 2_500L
+
     /** WindowManager.LayoutParams.screenBrightness. A square curve looks more even to the eye. */
     fun screen(level: Int): Float {
         val l = level.coerceIn(1, 100)

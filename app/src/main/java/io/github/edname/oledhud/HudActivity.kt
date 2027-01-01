@@ -66,6 +66,7 @@ class HudActivity : Activity(), SensorEventListener, LocationListener {
     private var measuring = false
     private var gpsOn = false
     private var toastUntil = 0L
+    private var startedAt = 0L
     private var hot: String? = null
 
     private fun now() = SystemClock.elapsedRealtime()
@@ -134,6 +135,7 @@ class HudActivity : Activity(), SensorEventListener, LocationListener {
 
     override fun onStart() {
         super.onStart()
+        startedAt = now()
         awake.power(PowerService.charging(this), now())
         touched()
         registerReceiver(power, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
@@ -163,6 +165,8 @@ class HudActivity : Activity(), SensorEventListener, LocationListener {
     override fun onStop() {
         handler.removeCallbacks(tick)
         unregisterReceiver(power)
+        // So that the screen has the system brightness from the moment it turns on (Brightness.WAKE_MS).
+        light(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE)
         measure(false)
         osmand.stop()
         car.stop()
@@ -284,10 +288,15 @@ class HudActivity : Activity(), SensorEventListener, LocationListener {
 
         val keep = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
         if (on) window.addFlags(keep) else window.clearFlags(keep)
-        val want = if (on) Brightness.screen(level) else 0.0f
-        if (window.attributes.screenBrightness != want) {
-            window.attributes = window.attributes.apply { screenBrightness = want }
-        }
+        light(when {
+            t - startedAt < Brightness.WAKE_MS -> WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            on -> Brightness.screen(level)
+            else -> 0.0f
+        })
+    }
+
+    private fun light(want: Float) {
+        if (window.attributes.screenBrightness != want) window.attributes = window.attributes.apply { screenBrightness = want }
     }
 
     // --- Measurements
